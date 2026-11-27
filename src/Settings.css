@@ -1,0 +1,326 @@
+
+/* ================================
+   SETTINGS PAGE
+================================ */
+
+.settings-page {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* ================================
+   SETTINGS CARD
+================================ */
+
+.settings-page .settings-card {
+  background: var(--surface, #f8f6f0);
+  border: 1px solid var(--border, #e5e0d5);
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* ================================
+   CARD CONTENT
+================================ */
+
+.settings-card-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.settings-card-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(112, 128, 94, 0.12);
+  color: #78866a;
+}
+
+.settings-card-content h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.settings-card-content p {
+  margin: 0;
+  color: var(--text-secondary, #777);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ================================
+   PASSWORD SETTINGS CARD
+================================ */
+
+.password-settings-card {
+  display: block !important;
+  width: 100%;
+}
+
+/* ================================
+   PASSWORD FORM
+================================ */
+
+.password-form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.password-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.password-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #333);
+}
+
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrapper input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #ddd8ce);
+  background: var(--background, #fff);
+  color: var(--text, #333);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.password-input-wrapper input:focus {
+  border-color: #849477;
+  box-shadow: 0 0 0 3px rgba(132, 148, 119, 0.12);
+}
+
+.password-input-wrapper input::placeholder {
+  color: #a5a19a;
+}
+
+/* ================================
+   SHOW / HIDE PASSWORD
+================================ */
+
+.password-visibility-btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #777);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+
+.password-visibility-btn:hover {
+  color: #78866a;
+}
+
+/* ================================
+   SUCCESS & ERROR MESSAGES
+================================ */
+
+.password-message {
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  animation: passwordMessageIn 0.25s ease;
+}
+
+.password-message.error {
+  background: rgba(180, 70, 70, 0.08);
+  color: #b04444;
+  border: 1px solid rgba(180, 70, 70, 0.18);
+}
+
+.password-message.success {
+  background: rgba(100, 140, 90, 0.1);
+  color: #5f8054;
+  border: 1px solid rgba(100, 140, 90, 0.2);
+}
+
+@keyframes passwordMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================
+   SUBMIT BUTTON
+================================ */
+
+.password-submit-btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #244F40;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, opacity 0.2s;
+}
+
+.password-submit-btn:hover:not(:disabled) {
+  background: #657457;
+  transform: translateY(-1px);
+}
+
+.password-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ================================
+   MOBILE RESPONSIVENESS
+================================ */
+
+@media (max-width: 650px) {
+
+  .settings-page {
+    padding-bottom: 30px;
+  }
+
+  .settings-page .settings-card {
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 14px;
+  }
+
+  .settings-card-content {
+    gap: 12px;
+  }
+
+  .settings-card-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .settings-card-content h3 {
+    font-size: 17px;
+  }
+
+  .settings-card-content p {
+    font-size: 13px;
+  }
+
+  .password-form {
+    margin-top: 24px;
+    gap: 18px;
+  }
+
+  .password-input-wrapper input {
+    padding: 13px 14px;
+    font-size: 14px;
+  }
+
+  .password-submit-btn {
+    width: 100%;
+    padding: 14px;
+  }
+}
+/* Monthly Reflections */
+.reflection-settings-card {
+  margin-bottom: 20px;
+}
+
+.reflection-settings-card .settings-card-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+}
+
+.reflection-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.reflection-info h3 {
+  margin-top: 4px;
+}
+
+.reflection-info p {
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+.reflection-status {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #8b7652;
+}
+
+/* Toggle */
+.reflection-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 52px;
+  height: 28px;
+  border: none;
+  border-radius: 30px;
+  padding: 3px;
+  background: #d8d4ca;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-top: 0;
+  transition: background 0.25s ease;
+}
+
+.reflection-toggle.active {
+  background: #244f40;
+}
+
+.reflection-toggle-circle {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.25s ease;
+}
+
+.reflection-toggle.active .reflection-toggle-circle {
+  transform: translateX(24px);
+}
+

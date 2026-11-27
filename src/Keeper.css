@@ -1,0 +1,62 @@
+.assistant-content {
+  line-height: 1.8;
+  font-size: 14px;
+  color: #302820;
+}
+
+.assistant-content p {
+  margin: 0 0 16px;
+}
+
+.assistant-content p:last-child {
+  margin-bottom: 0;
+}
+
+.assistant-content strong {
+  color: #285846;
+  font-weight: 600;
+}
+
+.assistant-content ul,
+.assistant-content ol {
+  padding-left: 22px;
+  margin: 12px 0;
+}
+
+.assistant-content li {
+  margin-bottom: 9px;
+}
+
+.assistant-content h1,
+.assistant-content h2,
+.assistant-content h3 {
+  font-family: Georgia, serif;
+  margin: 18px 0 10px;
+}
+
+.assistant-content h3 {
+  font-size: 17px;
+}
+.messages {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Scrollbar styling */
+.messages::-webkit-scrollbar {
+    width: 7px;
+}
+
+.messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.messages::-webkit-scrollbar-thumb {
+    background: #999;
+    border-radius: 10px;
+}
+
+.messages::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
