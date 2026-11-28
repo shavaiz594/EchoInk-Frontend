@@ -1553,3 +1553,16 @@ body,
   overflow-y: auto;
   overflow-x: hidden;
 }
+@media (max-width: 650px) {
+    .app {
+        height: 100dvh;
+    }
+
+    .main {
+        height: 100%;
+        min-height: 0;
+        padding-bottom: calc(30px + env(safe-area-inset-bottom));
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}

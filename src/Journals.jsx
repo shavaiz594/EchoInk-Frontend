@@ -285,20 +285,22 @@ function Journals() {
             
                 {fetching ? (
                     <p>Loading your journals...</p>
+                
                 ) : journals.length === 0 ? (
                     <div className="empty-echoes">
                         <h3>
                             {hasSearched
                                 ? 'No echoes found.'
-                                : 'Your story begins here.'}
+                                : 'A quiet space for your memories.'}
                         </h3>
 
                         <p>
                             {hasSearched
                                 ? 'Try searching with a different name or mood.'
-                                : 'Your preserved moments will appear here.'}
+                                : 'Your first echo is waiting to be written.'}
                         </p>
                     </div>
+
                 ) : (
                     <div className="journal-list">
 
