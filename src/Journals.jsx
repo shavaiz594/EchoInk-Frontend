@@ -8,7 +8,8 @@ import {
     CalendarDays,
     Info,
     Search,
-    X
+    X,
+    Trash2
 } from 'lucide-react';
 import { api } from './api';
 
@@ -33,6 +34,19 @@ function Journals() {
             ...prev,
             [id]: !prev[id]
         }));
+    };
+    const deleteJournal = async (id) => {
+        try {
+            await api.delete(`/journal/id/${id}`);
+
+            setJournals(prev =>
+                prev.filter(journal => journal.id !== id)
+            );
+
+        } catch (error) {
+            console.error("Failed to delete journal:", error);
+            alert("Failed to delete this echo. Please try again.");
+        }
     };
     const searchJournals = async () => {
         if (!searchName.trim() && !searchMood) {
@@ -330,25 +344,34 @@ function Journals() {
                                     <p className={isExpanded ? 'journal-content expanded' : 'journal-content'}>
                                         {journal.content}
                                     </p>
+                                    <div className="journal-actions">
+                                        <button
+                                            className="read-more"
+                                            onClick={() =>
+                                                setExpandedJournals(prev => ({
+                                                    ...prev,
+                                                    [index]: !prev[index]
+                                                }))
+                                            }
+                                        >
+                                            {isExpanded ? 'Show less' : 'Read full entry'}
 
-                                    <button
-                                        className="read-more"
-                                        onClick={() =>
-                                            setExpandedJournals(prev => ({
-                                                ...prev,
-                                                [index]: !prev[index]
-                                            }))
-                                        }
-                                    >
-                                        {isExpanded ? 'Show less' : 'Read full entry'}
-
-                                        <ChevronDown
-                                            size={15}
-                                            style={{
-                                                transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)'
-                                            }}
-                                        />
-                                    </button>
+                                            <ChevronDown
+                                                size={15}
+                                                style={{
+                                                    transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)'
+                                                }}
+                                            />
+                                        </button>
+                                        <button
+                                            className="delete-journal-btn"
+                                            onClick={() => deleteJournal(journal.id)}
+                                            title="Delete echo"
+                                            aria-label="Delete echo"
+                                        >
+                                            <Trash2 size={16} />
+                                        </button>
+                                    </div>
                                 </div>
                             );
                         })}
